@@ -1,53 +1,53 @@
-# בקר ספוטיפיי ל-DaVinci Resolve
+# Spotify Controller for DaVinci Resolve
 
-חלון קטן שנשאר מעל Resolve ושולט באפליקציית Spotify במחשב: הפעלה/עצירה, שיר הבא/קודם, עוצמת שמע ו-Mute.
-כשמפעילים את הטיימליין, המוזיקה עוצרת (או יורדת בעוצמה), וכשעוצרים את הטיימליין היא חוזרת לנגן.
+A small always-on-top window for Windows that controls the Spotify desktop app: play/pause, next/previous track, volume and mute.
+When the Resolve timeline starts playing, the music pauses (or gets quieter), and when the timeline stops, the music plays again.
 
-## התקנה
+## Installation
 
-1. צריך Python 3 (גרסה 3.8 ומעלה, 64-bit). אם עוד לא מותקן: https://www.python.org/downloads/ ובהתקנה לסמן **Add python.exe to PATH**.
-2. לחלץ את ה-zip ולהריץ את **install.bat** (לחיצה כפולה).
-   ההתקנה מורידה את החבילות `pycaw` ו-`comtypes`, מעתיקה את הבקר, מוסיפה אותו לתפריט של Resolve ויוצרת קיצור דרך בשולחן העבודה.
-3. הבקר נפתח בסוף ההתקנה. בפעמים הבאות פותחים אותו מקיצור הדרך **Spotify Music Controller**, או מתוך Resolve דרך
-   **Workspace ‹ Scripts ‹ Spotify Music Controller** (בגרסת Studio).
+1. You need Python 3 (3.8 or newer, 64-bit). If it isn't installed yet, get it from https://www.python.org/downloads/ and tick **Add python.exe to PATH** during setup.
+2. Download or clone this repository and run **install.bat** (double-click it).
+   The installer downloads the `pycaw` and `comtypes` packages, copies the controller, adds it to Resolve's menu and creates a desktop shortcut.
+3. The controller opens when the installation finishes. After that, open it from the **Spotify Music Controller** desktop shortcut, or from inside Resolve through
+   **Workspace › Scripts › Spotify Music Controller** (Studio version).
 
-## איך הבקר מזהה שהטיימליין מתנגן
+## How the controller knows the timeline is playing
 
-יש שתי שיטות, ובמצב Auto (ברירת המחדל) הוא משתמש בשתיהן:
+There are two methods. In Auto mode (the default) it uses both:
 
-| שיטה | באיזו גרסה | מה צריך לעשות |
+| Method | Resolve edition | What you need to do |
 |---|---|---|
-| **Scripting API** – עוקב אחרי ראש ההקרנה (playhead) | DaVinci Resolve **Studio** | ב-Resolve: Preferences ‹ System ‹ General ‹ **External scripting using = Local**, ואז להפעיל את Resolve מחדש |
-| **יציאת השמע של Resolve** – מזהה כש-Resolve משמיע סאונד | כל גרסה, כולל החינמית | כלום. רק לוודא ש-Resolve מוציא סאונד לאותו התקן שמע ברירת מחדל של Windows |
+| **Scripting API**: follows the playhead | DaVinci Resolve **Studio** | In Resolve: Preferences › System › General › **External scripting using = Local**, then restart Resolve |
+| **Resolve's audio output**: notices when Resolve plays sound | Any edition, including the free one | Nothing. Just make sure Resolve outputs sound to the default Windows audio device |
 
-> **לגבי הגרסה החינמית:** מגרסה 21.1, Blackmagic העבירו את כל הסקריפטים ב-Python לגרסת Studio בלבד, ותוספים עם חלון (UIManager) עובדים רק ב-Studio כבר מגרסה 19.1.
-> לכן הבקר בנוי כתוכנה עצמאית שרצה ליד Resolve ולא בתוכו. בגרסה החינמית פותחים אותו מקיצור הדרך, והזיהוי נעשה לפי השמע. השיטה הזאת לא תזהה הקרנה של קטע בלי סאונד.
+> **About the free version:** since version 21.1, Blackmagic made all Python scripting Studio-only, and scripts with a window (UIManager) have needed Studio since version 19.1.
+> That's why the controller is a separate program that runs next to Resolve, not inside it. In the free version, open it from the desktop shortcut; detection then works by sound. This method won't notice playback of a clip that has no sound.
 
-בשורת הסטטוס בחלון רואים באיזו שיטה הבקר משתמש כרגע.
+The status line in the window shows which method the controller is using right now.
 
-## קיצורי מקשים (עובדים גם כשהפוקוס ב-Resolve)
+## Keyboard shortcuts (they work even while Resolve has focus)
 
-| מקש | פעולה |
+| Keys | Action |
 |---|---|
-| Ctrl+Alt+P | הפעלה / עצירה |
-| Ctrl+Alt+→ / ← | שיר הבא / קודם |
-| Ctrl+Alt+↑ / ↓ | עוצמה למעלה / למטה |
-| Ctrl+Alt+0 | השתקה |
+| Ctrl+Alt+P | Play / pause |
+| Ctrl+Alt+→ / ← | Next / previous track |
+| Ctrl+Alt+↑ / ↓ | Volume up / down |
+| Ctrl+Alt+0 | Mute |
 
-אם אחד הצירופים מתנגש עם קיצור שלכם ב-Resolve, אפשר לכבות את כל הקיצורים בהגדרות (⚙).
+If a shortcut clashes with one of yours in Resolve, you can turn all shortcuts off in the settings (⚙). Shortcuts that another program already uses are marked there.
 
-## הגדרות (כפתור ⚙)
+## Settings (⚙ button)
 
-- **Resume music when playback stops** – המוזיקה חוזרת לנגן כשהטיימליין נעצר. היא חוזרת רק אם הבקר הוא זה שעצר אותה. אם עצרתם בעצמכם, היא לא תתחיל לנגן.
-- **Pause / Lower volume to X%** – לעצור את המוזיקה, או רק להנמיך אותה בזמן ההקרנה.
-- **Resume after (sec)** – כמה זמן לחכות אחרי העצירה לפני שהמוזיקה חוזרת. זה מונע קפיצות כשעוצרים ומפעילים מהר.
-- **Detect playback via** – Auto / API בלבד / שמע בלבד.
-- **Hebrew titles look reversed?** – אם שמות של שירים בעברית מופיעים הפוכים, מסמנים את זה.
-- **Start with Windows** – להפעיל את הבקר אוטומטית עם עליית המחשב.
+- **Resume music when playback stops**: the music plays again when the timeline stops. It only resumes if the controller paused it. If you paused it yourself, it stays paused.
+- **Pause / Lower volume to X%**: pause the music, or just turn it down while the timeline plays.
+- **Resume after (sec)**: how long to wait after playback stops before the music comes back. This prevents jumps when you stop and start quickly.
+- **Detect playback via**: Auto / API only / audio only.
+- **Hebrew titles look reversed?**: tick this if song titles in Hebrew (or other right-to-left languages) show up backwards.
+- **Start with Windows**: start the controller automatically when the computer starts.
 
-## שימו לב
+## Good to know
 
-- העוצמה בבקר היא העוצמה של Spotify ב-Volume Mixer של Windows, ולא הסליידר שבתוך Spotify. היא חלה רק כשהבקר פתוח: כשסוגרים אותו (וגם אם הוא קורס) Spotify חוזר ל-100%, וכשפותחים אותו שוב הוא מחזיר את העוצמה האחרונה שבחרת בו. פס העוצמה פעיל רק אחרי ש-Spotify השמיע משהו פעם אחת.
-- צריך את אפליקציית Spotify למחשב (מהאתר או מ-Microsoft Store). הבקר לא שולט בנגן של הדפדפן.
-- אם משהו לא עובד, יש לוג בנתיב `%APPDATA%\ResolveSpotifyController\log.txt`.
-- להסרה: מריצים את **uninstall.bat**.
+- The controller's volume is Spotify's volume in the Windows Volume Mixer, not the slider inside Spotify. It only applies while the controller is open: when you close it (or if it crashes), Spotify goes back to 100%, and when you open it again it restores the last volume you chose in it. The volume bar works only after Spotify has played something once.
+- You need the Spotify desktop app (from the website or the Microsoft Store). The controller doesn't control the web player in a browser.
+- If something doesn't work, there's a log at `%APPDATA%\ResolveSpotifyController\log.txt`.
+- To uninstall: run **uninstall.bat**.
